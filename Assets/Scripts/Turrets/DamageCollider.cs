@@ -48,7 +48,7 @@ namespace Turret
 
         private IEnumerator EndAfterDelay()
         {
-            yield return null;
+            yield return new WaitForSeconds(0.1f);
             col.enabled = false;
             yield return new WaitForSeconds(endDelay);
 

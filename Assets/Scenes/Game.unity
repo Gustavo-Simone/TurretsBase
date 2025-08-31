@@ -930,7 +930,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4058275411552687262, guid: 7f333470f03faff4fafa737ef75ecd37, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5554168986420137238, guid: 7f333470f03faff4fafa737ef75ecd37, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1032,6 +1032,10 @@ PrefabInstance:
     - target: {fileID: 7068337870631693462, guid: 4e07fef250340234eb25e93aafaca452, type: 3}
       propertyPath: m_Name
       value: TurretCannonExplosion
+      objectReference: {fileID: 0}
+    - target: {fileID: 7068337870631693462, guid: 4e07fef250340234eb25e93aafaca452, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1153,7 +1157,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7678871820135433304, guid: 561e3d8b59cac044599a17e090a28463, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1235,7 +1239,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 788287841300485487, guid: eed3a0173df18b24f96bff44209d3df5, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9202317649103883495, guid: eed3a0173df18b24f96bff44209d3df5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1296,7 +1300,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3747974083787447153, guid: 5684fe6082d82194c945421711c77e2a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4703664746469638905, guid: 5684fe6082d82194c945421711c77e2a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1369,11 +1373,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4326291576210868974, guid: b6f3fc2c4610a03468ff22c6e483ca6d, type: 3}
       propertyPath: waves.Array.data[0].NumberOfEnemies
-      value: 500
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 4326291576210868974, guid: b6f3fc2c4610a03468ff22c6e483ca6d, type: 3}
       propertyPath: waves.Array.data[0].TimeBetweenEnemies
-      value: 0.8
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 5311918234610437535, guid: b6f3fc2c4610a03468ff22c6e483ca6d, type: 3}
       propertyPath: m_LocalPosition.z
