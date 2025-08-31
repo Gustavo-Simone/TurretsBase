@@ -26,6 +26,10 @@ namespace Turret
         [Header("Animation Curve")]
         public AnimationCurve heightCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
+        [Header("GameObject On End")]
+        [SerializeField] private GameObject effectOnEndPrefab;
+        [SerializeField] private Vector3 effectOnEndOffSet;
+
         private float startTime;
         private bool isMoving = false;
 
@@ -37,8 +41,15 @@ namespace Turret
         {
             OnReachDestination.AddListener(() =>
             {
+                EffectOnEnd();
                 Destroy(gameObject, destroyAfterSeconds);
             });
+        }
+
+        private void EffectOnEnd()
+        {
+            if (effectOnEndPrefab)
+                Instantiate(effectOnEndPrefab, transform.position + effectOnEndOffSet, Quaternion.identity);
         }
 
         public void SetUpCurvedMovement(Transform startPoint, Transform endPoint, UnityEvent onReachDestination)

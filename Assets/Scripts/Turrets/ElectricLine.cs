@@ -17,13 +17,17 @@ namespace Turret
 
         private HashSet<Transform> alreadyHit = new HashSet<Transform>();
         private int remainingJumps;
+        private int totalJumps;
         private float rangeToFindOtherTarget;
         private float damage;
+
+        private bool IsFirstJump => remainingJumps == totalJumps;
 
         public void InitializeLine(Transform start, Transform end, float rangeToFindOtherTarget, int lineJumps, float damage)
         {
             this.rangeToFindOtherTarget = rangeToFindOtherTarget;
             this.remainingJumps = lineJumps;
+            this.totalJumps = lineJumps;
             this.damage = damage;
 
             alreadyHit.Clear();
@@ -58,7 +62,7 @@ namespace Turret
                 float t = Mathf.Clamp01(elapsedTime / timeToReachEnd);
 
                 // Recalculate current positions every frame
-                Vector3 currentStartPos = begin.position + startOffset;
+                Vector3 currentStartPos = IsFirstJump ? begin.position : begin.position + startOffset;
                 Vector3 currentEndPos = end.position + endOffset;
 
                 // Interpolate end position (lightning growth effect)
@@ -72,7 +76,7 @@ namespace Turret
             }
 
             // Final adjustment to ensure it ends cleanly
-            lineRenderer.SetPosition(0, begin.position + startOffset);
+            lineRenderer.SetPosition(0, IsFirstJump ? begin.position : begin.position + startOffset);
             lineRenderer.SetPosition(1, end.position + endOffset);
 
             onReachEnd?.Invoke();
