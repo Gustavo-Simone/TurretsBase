@@ -16,6 +16,7 @@ namespace Turret
         public float duration = 3f;         // Used in TimeBased
         public float velocity = 5f;         // Used in VelocityBased
         public float maxHeight = 5f;
+        public bool destroyOnEnd = true;
         public float destroyAfterSeconds = 1f;
         public bool lookatTarget = false;
         public Vector3 lookAtOffset = Vector3.zero;
@@ -26,13 +27,15 @@ namespace Turret
         [Header("Animation Curve")]
         public AnimationCurve heightCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
-        [Header("GameObject On End")]
-        [SerializeField] private GameObject effectOnEndPrefab;
-        [SerializeField] private Vector3 effectOnEndOffSet;
+        [Header("Damage On End")]
+        [SerializeField] private DamageCollider damageOnEndPrefab;
+        [SerializeField] private Vector3 damageOnEndOffSet;
+        [SerializeField][Range(0f, 1f)] private float damagePercentageOnEnd = 1f;
 
         private float startTime;
         private bool isMoving = false;
-
+        private float damage;
+        private LayerMask targetLayer;
         private Transform pointA;
         private Transform pointB;
         public Vector3 offSetPointB = Vector3.up;
@@ -41,21 +44,23 @@ namespace Turret
         {
             OnReachDestination.AddListener(() =>
             {
-                EffectOnEnd();
+                if (damageOnEndPrefab) DamageOnEnd();
                 Destroy(gameObject, destroyAfterSeconds);
             });
         }
 
-        private void EffectOnEnd()
+        private void DamageOnEnd()
         {
-            if (effectOnEndPrefab)
-                Instantiate(effectOnEndPrefab, transform.position + effectOnEndOffSet, Quaternion.identity);
+            DamageCollider dmgCollider = Instantiate(damageOnEndPrefab.gameObject, transform.position + damageOnEndOffSet, Quaternion.identity).GetComponent<DamageCollider>();
+            dmgCollider.SetDamage(damage * damagePercentageOnEnd, targetLayer);
         }
 
-        public void SetUpCurvedMovement(Transform startPoint, Transform endPoint, UnityEvent onReachDestination)
+        public void SetUpCurvedMovement(Transform startPoint, Transform endPoint, UnityEvent onReachDestination, LayerMask targetLayer, float damage)
         {
             pointA = startPoint;
             pointB = endPoint;
+            this.damage = damage;
+            this.targetLayer = targetLayer;
             OnReachDestination.AddListener(onReachDestination.Invoke);
             StartMovement();
         }

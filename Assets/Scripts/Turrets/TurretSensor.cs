@@ -11,16 +11,12 @@ namespace Turret
 {
     public class TurretSensor : MonoBehaviour
     {
-        [Serializable]
-        public enum TargetMode
-        {
-            Closest,
-            Farthest,
-            Random,
-            NotTargeted
-        }
         [Header("Current Target")]
         [ReadOnly] public GameObject CurrentTarget;
+        public LayerMask TargetLayer
+        {
+            get { return _detectLayer; }
+        }
 
         [Header("Sensor")]
         [SerializeField] private TargetMode _targetMode = TargetMode.Closest;
@@ -29,8 +25,11 @@ namespace Turret
         [SerializeField, Range(0f, 360f)] private float _angle = 360f;
         [SerializeField] private float _detectDelay;
 
+        [Header("References")]
+        public LookToSensor LookToSensor;
+
         private float _time;
-        private Collider[] _colliderBuffer = new Collider[20]; // Buffer for physics checks
+        private Collider[] _colliderBuffer = new Collider[100]; // Buffer for physics checks
 
         private void OnDrawGizmos()
         {
@@ -318,5 +317,14 @@ namespace Turret
         public void SetTargetModeClosest() => _targetMode = TargetMode.Closest;
         public void SetTargetModeFarthest() => _targetMode = TargetMode.Farthest;
         public void SetTargetModeRandom() => _targetMode = TargetMode.Random;
+
+        [Serializable]
+        public enum TargetMode
+        {
+            Closest,
+            Farthest,
+            Random,
+            NotTargeted
+        }
     }
 }

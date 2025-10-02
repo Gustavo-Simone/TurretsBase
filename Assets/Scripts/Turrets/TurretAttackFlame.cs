@@ -14,7 +14,7 @@ namespace Turret
 
             if (damageCollider != null)
             {
-                damageCollider.SetDamage(damage);
+                damageCollider.SetDamage(damage, sensor.TargetLayer);
                 col = damageCollider.GetComponent<Collider>();
                 col.enabled = false; // start disabled
             }
@@ -31,7 +31,7 @@ namespace Turret
         private IEnumerator EnableColliderOneFrame()
         {
             col.enabled = true;
-            yield return null; // wait one frame
+            yield return null;
             col.enabled = false;
         }
     }

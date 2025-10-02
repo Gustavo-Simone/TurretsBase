@@ -49,7 +49,7 @@ namespace Turret
                 });
             }      
 
-            bullet.SetUpCurvedMovement(shootPoint[ShotPointIndex], sensor.CurrentTarget.transform, onReachDestination);
+            bullet.SetUpCurvedMovement(shootPoint[ShotPointIndex], sensor.CurrentTarget.transform, onReachDestination, sensor.TargetLayer, damage);
 
             ShotPointIndex++;
         }

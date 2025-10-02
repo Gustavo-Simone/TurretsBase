@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 861291036267002552, guid: 5684fe6082d82194c945421711c77e2a, type: 3}
       propertyPath: damage
-      value: 0
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 861291036267002552, guid: 5684fe6082d82194c945421711c77e2a, type: 3}
       propertyPath: bulletPrefab

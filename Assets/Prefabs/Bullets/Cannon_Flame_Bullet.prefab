@@ -49,6 +49,7 @@ MonoBehaviour:
   duration: 2
   velocity: 25
   maxHeight: 3
+  destroyOnEnd: 1
   destroyAfterSeconds: 1
   lookatTarget: 0
   lookAtOffset: {x: 0, y: 0, z: 0}
@@ -100,8 +101,9 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  effectOnEndPrefab: {fileID: 8599648652740755231, guid: d56682c213e56314e9257ed87045c800, type: 3}
-  effectOnEndOffSet: {x: 0, y: 0.1, z: 0}
+  damageOnEndPrefab: {fileID: 752831075172345703, guid: d56682c213e56314e9257ed87045c800, type: 3}
+  damageOnEndOffSet: {x: 0, y: 0, z: 0}
+  damagePercentageOnEnd: 1
   offSetPointB: {x: 0, y: 0, z: 0}
 --- !u!1 &6517310463963294248
 GameObject:
@@ -164,6 +166,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -185,6 +189,7 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0

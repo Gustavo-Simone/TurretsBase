@@ -97,16 +97,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a11c04a35040c444ba9d945893cb7882, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  damage: 50
-  hasEnd: 1
-  endDelay: 3
-  destroyOnEnd: 1
-  onEnd:
-    m_PersistentCalls:
-      m_Calls: []
+  destroyAfterSeconds: 1
+  secondsToDestroy: 1.5
 --- !u!1001 &2087018778349498128
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -237,14 +229,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Version: 3
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
-  m_LightLayerMask: 1
-  m_RenderingLayers: 1
   m_CustomShadowLayers: 0
-  m_ShadowLayerMask: 1
-  m_ShadowRenderingLayers: 1
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
