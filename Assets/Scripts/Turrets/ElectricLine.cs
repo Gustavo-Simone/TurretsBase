@@ -61,21 +61,17 @@ namespace Turret
                 elapsedTime += Time.deltaTime;
                 float t = Mathf.Clamp01(elapsedTime / timeToReachEnd);
 
-                // Recalculate current positions every frame
                 Vector3 currentStartPos = IsFirstJump ? begin.position : begin.position + startOffset;
                 Vector3 currentEndPos = end.position + endOffset;
 
-                // Interpolate end position (lightning growth effect)
                 Vector3 interpolatedEndPos = Vector3.Lerp(currentStartPos, currentEndPos, t);
 
-                // Set both points
                 lineRenderer.SetPosition(0, currentStartPos);
                 lineRenderer.SetPosition(1, interpolatedEndPos);
 
                 yield return null;
             }
 
-            // Final adjustment to ensure it ends cleanly
             lineRenderer.SetPosition(0, IsFirstJump ? begin.position : begin.position + startOffset);
             lineRenderer.SetPosition(1, end.position + endOffset);
 

@@ -6,11 +6,8 @@ namespace HealthBase
 {
     public class Health : MonoBehaviour
     {
-        [Header("Debug")]
-        [SerializeField] private bool _debug;
-        [SerializeField] private int _debugStartHealth;
-        [SerializeField] private int _debugDamageToTake;
-        [SerializeField] private int _debugHeal;
+        [Header("Settings")]
+        [SerializeField] private int _startHealth;
 
         [Header("Events")]
         public UnityEvent OnHeal;
@@ -38,10 +35,7 @@ namespace HealthBase
 
         private void Awake()
         {
-            if (_debug)
-            {
-                SetHealth(_debugStartHealth);
-            }
+            SetHealth(_startHealth);
         }
 
         public void SetHealth(int maxHealth)
@@ -63,8 +57,6 @@ namespace HealthBase
             _currentHealth -= damageToTake;
             _currentHealth = Math.Max(0, _currentHealth);
 
-            //Debug.Log($"{name} tomei {damageToTake} de dano, to com {_currentHealth} de vida");
-
             OnTakeDamage?.Invoke();
             OnHealthChange?.Invoke();
 
@@ -80,8 +72,6 @@ namespace HealthBase
         {
             _currentHealth += healAmount;
             _currentHealth = Math.Min(_currentHealth, MaxHealth);
-
-            //Debug.Log($"{name} healing {healAmount}");
 
             if (!autoHeal)
                 OnHeal?.Invoke();
@@ -103,19 +93,16 @@ namespace HealthBase
         {
             var healthToIncrease = _maxHealth * (0.01f * percentageToIncrease);
             _increasedHealth += healthToIncrease;
-            //Debug.Log(name + " Increased  health " + _increasedHealth);
         }
 
         public void IncreasePermanentHealth(int percentageToIncrease)
         {
             _permanentIncreasedHealthPercentage += percentageToIncrease;
-            //Debug.Log(name + " increasing health in " + _permanentIncreasedHealthPercentage + "%");
         }
 
         public void ResetHealthStats()
         {
             _increasedHealth = 0;
-            //Debug.Log(name + " reseting health");
         }
 
         public void StartBleed(float bleedTimeInSeconds, float damagePerBleed)
@@ -131,28 +118,5 @@ namespace HealthBase
             IncreaseHealth(_permanentIncreasedHealthPercentage);
             _currentHealth = MaxHealth;
         }
-
-        private void DebugDamage()
-        {
-            TakeDamage(_debugDamageToTake);
-        }
-
-        private void DebugHeal()
-        {
-            Heal(_debugHeal);
-        }
-        #region Cheats
-
-        [ContextMenu("Kill")]
-        public void TestKill()
-        {
-            TakeDamage(100000);
-        }
-
-        public void TurnInvincible()
-        {
-            _invincible = true;
-        }
-        #endregion
     }
 }

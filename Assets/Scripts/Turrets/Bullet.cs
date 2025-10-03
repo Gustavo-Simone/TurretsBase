@@ -38,6 +38,7 @@ namespace Turret
         private LayerMask targetLayer;
         private Transform pointA;
         private Transform pointB;
+        public Vector3 offSetPointA = Vector3.zero;
         public Vector3 offSetPointB = Vector3.up;
 
         private void Start()
@@ -86,7 +87,7 @@ namespace Turret
 
                 case MovementType.VelocityBased:
                     float totalDistance = Vector3.Distance(
-                        pointA.position,
+                        pointA.position + offSetPointA,
                         pointB.position + offSetPointB);
                     float traveled = velocity * elapsed;
                     progress = totalDistance > 0f ? Mathf.Clamp01(traveled / totalDistance) : 1f;
@@ -102,7 +103,7 @@ namespace Turret
             }
 
             Vector3 horizontalPos = Vector3.Lerp(
-                pointA.position,
+                pointA.position + offSetPointA,
                 pointB.position + offSetPointB,
                 progress);
 

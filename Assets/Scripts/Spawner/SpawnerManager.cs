@@ -72,7 +72,9 @@ namespace Spawner
             }
 
             Vector3 spawnPosition = GetSpawnPosition();
-            Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
+            GameObject enemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
+            SpawnObject spwObj = enemy.AddComponent<SpawnObject>();
+            spwObj.Initialize(this);
         }
 
         private Vector3 GetSpawnPosition()
@@ -99,12 +101,10 @@ namespace Spawner
             }
         }
 
-        // Call this method when an enemy is destroyed
         public void OnEnemyDestroyed()
         {
             enemiesRemainingInWave--;
 
-            // Check if wave is complete and start next wave if auto-progression is desired
             if (enemiesRemainingInWave <= 0 && !isSpawning && currentWaveIndex < waves.Count)
             {
                 StartNextWave();
