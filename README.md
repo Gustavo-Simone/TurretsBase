@@ -67,6 +67,18 @@ Configurable:
 * pointAtTarget → align beams toward the enemy.
 * tickQnt & tickInterval → how many times and how often each beam deals damage.
 
+### `TurretAttackElectric`
+
+* Fires an **electric line** that damages the target and chains to others.  
+* Spawns an `ElectricLine` to visualize and handle the chain lightning effect.  
+* Damage is applied on contact when the line reaches each target.  
+* Supports multiple jumps to nearby enemies.  
+* Configurable:  
+  * lineJumps → how many enemies the lightning can jump through.  
+  * rangeToFindOtherTarget → max distance to search for the next enemy.  
+  * timeToReachEnd → travel time of the electric arc.  
+  * Uses `ElectricLine` for chaining logic and visuals.  
+
 ---
 
 ## 🛠 Utility & Component Classes
@@ -112,6 +124,21 @@ Configurable:
 * Must be attached to any **enemy unit**.
 * Enables **NotTargeted** targeting logic.
 * Allows sensors to track which enemies are already being targeted.
+
+### `ElectricLine`
+
+* Creates a **chain lightning effect** using a `LineRenderer`.  
+* Starts from a source target and travels to an enemy.  
+* Deals damage on hit.  
+* Can **jump to other nearby enemies** within a search range.  
+* Keeps track of already hit targets to avoid repeats.  
+* Configurable:  
+  * timeToReachEnd → time it takes for the line to reach its target.  
+  * enemyLayerMask → layers considered as valid targets.  
+  * lineJumps → number of times the line can jump to other enemies.  
+  * rangeToFindOtherTarget → max distance to search for next enemy.  
+  * startOffset / endOffset → offsets for line positioning.  
+* Automatically destroys itself when no jumps remain or no targets are found. 
 
 ---
 
