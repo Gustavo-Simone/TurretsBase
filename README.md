@@ -54,6 +54,17 @@ Defines the foundation for all attacks.
 * Activates and deactivates a **DamageCollider** (e.g., flame hitbox).
 * Deals continuous damage during activation.
 
+### `TurretAttackLaser`
+
+Fires laser beams using a LaserPrefab. Supports single or multiple beams within a configurable cone angle. Can optionally aim directly at the target.
+Each laser uses a TickDamageCollider for tick-based damage.
+
+Configurable:
+laserQnt → number of simultaneous beams.
+coneAngle → spread between beams.
+pointAtTarget → align beams toward the enemy.
+tickQnt & tickInterval → how many times and how often each beam deals damage.
+
 ---
 
 ## 🛠 Utility & Component Classes
@@ -68,8 +79,20 @@ A self-contained projectile.
 ### `DamageCollider`
 
 * Attached to colliders (flame, shockwave, etc.).
-* Applies damage to any object on a specified **LayerMask**.
-* Supports **OnEnter** and **OnStay** damage.
+* Applies damage `OnTriggerEnter` to any object on a specified **LayerMask**.
+* Can have seconds life-time
+
+### `TickDamageCollider`
+
+Inherits from DamageCollider. Turns the collider on/off based on tick settings.
+
+Settings:
+
+tickQnt → number of ticks.
+tickInterval → delay between ticks.
+autoStart → start ticking on Awake.
+destroyOnEndTick → destroy GameObject after last tick.
+Invokes OnEndTick event when finished.
 
 ### `LookToSensor`
 
@@ -94,7 +117,7 @@ A self-contained projectile.
 
 This framework is designed to be modular. To add new functionality:
 
-* Create new **TurretSensor** classes for different targeting rules.
+* Add new targeting rules in **TurretSensor**.
 * Inherit from **TurretAttack** to implement new attack types (e.g., lasers, poison, chain lightning).
 * Add utility components for visuals, rotations, or custom targeting logic.
 
