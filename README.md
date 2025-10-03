@@ -56,14 +56,16 @@ Defines the foundation for all attacks.
 
 ### `TurretAttackLaser`
 
-Fires laser beams using a LaserPrefab. Supports single or multiple beams within a configurable cone angle. Can optionally aim directly at the target.
-Each laser uses a TickDamageCollider for tick-based damage.
+* Fires laser beams using a LaserPrefab.
+* Supports single or multiple beams within a configurable cone angle.
+* Can optionally aim directly at the target.
+* Each laser uses a TickDamageCollider for tick-based damage.
 
 Configurable:
-laserQnt → number of simultaneous beams.
-coneAngle → spread between beams.
-pointAtTarget → align beams toward the enemy.
-tickQnt & tickInterval → how many times and how often each beam deals damage.
+* laserQnt → number of simultaneous beams.
+* coneAngle → spread between beams.
+* pointAtTarget → align beams toward the enemy.
+* tickQnt & tickInterval → how many times and how often each beam deals damage.
 
 ---
 
@@ -84,15 +86,15 @@ A self-contained projectile.
 
 ### `TickDamageCollider`
 
-Inherits from DamageCollider. Turns the collider on/off based on tick settings.
+* Inherits from DamageCollider.
+* Turns the collider on/off based on tick settings.
 
-Settings:
-
-tickQnt → number of ticks.
-tickInterval → delay between ticks.
-autoStart → start ticking on Awake.
-destroyOnEndTick → destroy GameObject after last tick.
-Invokes OnEndTick event when finished.
+Configurable:
+* tickQnt → number of ticks.
+* tickInterval → delay between ticks.
+* autoStart → start ticking on Awake.
+* destroyOnEndTick → destroy GameObject after last tick.
+* Invokes OnEndTick event when finished.
 
 ### `LookToSensor`
 
