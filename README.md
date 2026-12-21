@@ -17,6 +17,27 @@ A **modular and extensible Tower Defense turret framework** for Unity built arou
 
 ---
 
+## Weapon Prefabs Showcase
+
+Each weapon archetype in `Assets/Prefabs/Turrets/` is built by composing `TurretSensor` with a specialized `TurretAttack` behavior:
+
+| `Turret.prefab` — Standard Shooter (`TurretAttackShooter`) | `TurretCannonExplosion.prefab` — Explosive AoE Cannon (`TurretAttackShooter` + `ExplosionDamageArea`) |
+| :---: | :---: |
+| ![Standard Shooter](Docs/Images/turret-shooter.gif) | ![Explosive Cannon](Docs/Images/turret-cannon-explosion.gif) |
+| **Fires fast single-target `Turret_Bullet` projectiles with smooth `LookToSensor` tracking.** | **Launches heavy shells that detonate into an AoE `ExplosionDamageArea` blast on impact.** |
+
+| `TurretCannonFlame.prefab` — Incendiary Cannon (`TurretAttackShooter` + `FlameDamageArea`) | `TurretFlameThrower.prefab` — Flamethrower (`TurretAttackFlame` + `ParticleToSensor`) |
+| :---: | :---: |
+| ![Flame Cannon](Docs/Images/turret-cannon-flame.gif) | ![Flamethrower](Docs/Images/turret-flamethrower.gif) |
+| **Fires incendiary shells that leave a burning `TickDamageCollider` ground fire zone.** | **Projects a continuous close-range fire cone linked to `TurretSensor` target lock.** |
+
+| `TurretLaser.prefab` — Multi-Beam Laser (`TurretAttackLaser` + `TickDamageCollider`) | `TurretElectric.prefab` — Chain Lightning (`TurretAttackEletric` + `ElectricLine`) |
+| :---: | :---: |
+| ![Laser Turret](Docs/Images/turret-laser.gif) | ![Electric Turret](Docs/Images/turret-electric.gif) |
+| **Fires high-intensity piercing laser beams with configurable beam count and tick damage.** | **Strikes primary target and chains `ElectricLine` arcs across up to 5 nearby enemies.** |
+
+---
+
 ## Architecture Overview
 
 ```mermaid
