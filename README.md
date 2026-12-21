@@ -6,6 +6,15 @@
 
 A **modular and extensible Tower Defense turret framework** for Unity built around **separation of concerns** and **Assembly Definition (`.asmdef`) boundaries** (`Turret`, `Spawner`, `HealthBase`). Easily compose new turret variants by mixing targeting sensors, attack behaviors, projectiles, and damage areas without rewriting core logic.
 
+<p align="center">
+  <img src="Docs/Images/turrets-gameplay.gif" alt="Modular turret archetypes engaging enemy waves in Unity 6" width="760">
+  <br/><em>Real-time showcase of Shooter, Explosive Cannon, Flame Cannon, Flamethrower, Multi-Beam Laser, and Chain Lightning turrets.</em>
+</p>
+
+| Wave Engagement Overview | Multi-Turret Combat & Built-in VFX |
+| :---: | :---: |
+| ![Turrets Overview](Docs/Images/turrets-overview.png) | ![Turrets Combat](Docs/Images/turrets-combat.png) |
+
 ---
 
 ## Architecture Overview
