@@ -50,10 +50,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94869e3d5e9a7f54d8aaea3dddaf5b0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _debug: 1
-  _debugStartHealth: 100
-  _debugDamageToTake: 0
-  _debugHeal: 10
+  _startHealth: 100
   OnHeal:
     m_PersistentCalls:
       m_Calls: []

@@ -7,7 +7,8 @@ namespace HealthBase
     public class Health : MonoBehaviour
     {
         [Header("Settings")]
-        [SerializeField] private int _startHealth;
+        [UnityEngine.Serialization.FormerlySerializedAs("_debugStartHealth")]
+        [SerializeField] private int _startHealth = 100;
 
         [Header("Events")]
         public UnityEvent OnHeal;
