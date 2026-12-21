@@ -1,164 +1,101 @@
-# Turret System 
+# Modular Turret System
 
-This system provides a **modular and extensible framework** for creating different types of turrets in a Tower Defense game. The design follows the principle of **separation of concerns**, making it easy to add new sensor logic, targeting priorities, or attack types without rewriting core functionality.
+[![Unity 6](https://img.shields.io/badge/Unity-6000.2+-black.svg?style=flat&logo=unity)](https://unity.com/)
+[![C#](https://img.shields.io/badge/C%23-Modular_Asmdef-blue.svg)](https://docs.microsoft.com/dotnet/csharp/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
----
-
-## 📌 Core Concepts
-
-A **Turret** is composed of the following main systems:
-
-1. **TurretSensor** – Acquires and manages the current target.
-2. **TurretAttack(s)** – Executes the attack logic (projectiles, area damage, etc.).
-3. **Utility Components** – Handle rotation, visual feedback, and hit detection.
+A **modular and extensible Tower Defense turret framework** for Unity built around **separation of concerns** and **Assembly Definition (`.asmdef`) boundaries** (`Turret`, `Spawner`, `HealthBase`). Easily compose new turret variants by mixing targeting sensors, attack behaviors, projectiles, and damage areas without rewriting core logic.
 
 ---
 
-## 🛰 TurretSensor
+## Architecture Overview
 
-The **TurretSensor** is responsible for finding and prioritizing targets.
+```mermaid
+flowchart LR
+    subgraph Targeting
+        TS[TurretSensor<br/>Closest / Farthest / Random / NotTargeted]
+        TT[TurretTarget]
+    end
 
-### Target Priority Options
+    subgraph Attack Behaviors
+        TA[TurretAttack Base]
+        TSH[TurretAttackShooter<br/>Projectiles & Explosive/Flame Bullets]
+        TFL[TurretAttackFlame<br/>Cone / AoE Fire]
+        TLS[TurretAttackLaser<br/>Multi-Beam Tick Damage]
+        TEL[TurretAttackElectric<br/>Chain Lightning Jumps]
+    end
 
-* **Closest** → Selects the nearest enemy unit.
-* **Farthest** → Selects the farthest enemy unit.
-* **Random** → Picks a random enemy unit within range.
-* **NotTargeted** → Selects an enemy not currently targeted by another turret (requires the **TurretTarget** component on enemies).
+    subgraph Utilities & Combat
+        LT[LookToSensor]
+        PS[ParticleToSensor]
+        DC[DamageCollider / TickDamageCollider]
+        HP[HealthBase / SliderLifeBar]
+    end
 
-### Key Property
-
-* **`CurrentTarget`** → The enemy chosen by the sensor. Other components (e.g., attacks, rotators) use this reference.
-
----
-
-## 💥 Attack System
-
-### `TurretAttack` (Base Class)
-
-Defines the foundation for all attacks.
-
-**Core Features:**
-
-* Attack interval (time between attacks).
-* Base damage value.
-* Common damage-handling logic.
-
-### `TurretAttackShooter`
-
-* Fires **projectiles** (bullets, missiles, etc.).
-* Spawns and manages **Bullet** objects to deal damage.
-
-### `TurretAttackFlame`
-
-* Specialized for **area-of-effect damage** (e.g., flamethrower).
-* Activates and deactivates a **DamageCollider** (e.g., flame hitbox).
-* Deals continuous damage during activation.
-
-### `TurretAttackLaser`
-
-* Fires laser beams using a LaserPrefab.
-* Supports single or multiple beams within a configurable cone angle.
-* Can optionally aim directly at the target.
-* Each laser uses a TickDamageCollider for tick-based damage.
-
-Configurable:
-* laserQnt → number of simultaneous beams.
-* coneAngle → spread between beams.
-* pointAtTarget → align beams toward the enemy.
-* tickQnt & tickInterval → how many times and how often each beam deals damage.
-
-### `TurretAttackElectric`
-
-* Fires an **electric line** that damages the target and chains to others.  
-* Spawns an `ElectricLine` to visualize and handle the chain lightning effect.  
-* Damage is applied on contact when the line reaches each target.  
-* Supports multiple jumps to nearby enemies.  
-* Configurable:  
-  * lineJumps → how many enemies the lightning can jump through.  
-  * rangeToFindOtherTarget → max distance to search for the next enemy.  
-  * timeToReachEnd → travel time of the electric arc.  
-  * Uses `ElectricLine` for chaining logic and visuals.  
+    TT --> TS
+    TS -->|CurrentTarget| TA
+    TS -->|CurrentTarget| LT
+    TS -->|CurrentTarget| PS
+    TA --> TSH
+    TA --> TFL
+    TA --> TLS
+    TA --> TEL
+    TSH --> DC
+    TFL --> DC
+    TLS --> DC
+    TEL --> HP
+    DC --> HP
+```
 
 ---
 
-## 🛠 Utility & Component Classes
+## Core Modules
 
-### `Bullet`
+### 1. Targeting (`TurretSensor` & `TurretTarget`)
+- **Target Priorities**: `Closest`, `Farthest`, `Random`, and `NotTargeted` (avoids overkill by picking enemies not locked by another turret).
+- Exposes `CurrentTarget` for decoupled attack, rotation (`LookToSensor`), and VFX (`ParticleToSensor`) components.
 
-A self-contained projectile.
+### 2. Extensible Attack System (`TurretAttack`)
+- **`TurretAttackShooter`**: Launches `Bullet` projectiles (standard, explosive AoE, or incendiary).
+- **`TurretAttackFlame`**: Continuous close-range cone fire using `DamageCollider`.
+- **`TurretAttackLaser`**: Single or multi-beam cone lasers (`laserQnt`, `coneAngle`) with `TickDamageCollider`.
+- **`TurretAttackElectric`**: Chain-lightning arcs (`ElectricLine`) jumping across multiple nearby enemies (`lineJumps`, `rangeToFindOtherTarget`).
 
-* **Movement:** Velocity-based (constant speed) or duration-based (lifetime).
-* **Auto-Orientation:** Can rotate to face travel direction.
-
-### `DamageCollider`
-
-* Attached to colliders (flame, shockwave, etc.).
-* Applies damage `OnTriggerEnter` to any object on a specified **LayerMask**.
-* Can have seconds life-time
-
-### `TickDamageCollider`
-
-* Inherits from DamageCollider.
-* Turns the collider on/off based on tick settings.
-
-Configurable:
-* tickQnt → number of ticks.
-* tickInterval → delay between ticks.
-* autoStart → start ticking on Awake.
-* destroyOnEndTick → destroy GameObject after last tick.
-* Invokes OnEndTick event when finished.
-
-### `LookToSensor`
-
-* Rotates a transform (e.g., turret head) to face the **CurrentTarget**.
-* **Smoothing:** Uses `Lerp` for smooth rotation.
-* **Freeze Axis:** Lock X, Y, or Z rotation axes individually.
-
-### `ParticleToSensor`
-
-* Links particle systems to targeting logic.
-* Activates particles (e.g., muzzle flash, sparks) when a valid **CurrentTarget** exists.
-
-### `TurretTarget`
-
-* Must be attached to any **enemy unit**.
-* Enables **NotTargeted** targeting logic.
-* Allows sensors to track which enemies are already being targeted.
-
-### `ElectricLine`
-
-* Creates a **chain lightning effect** using a `LineRenderer`.  
-* Starts from a source target and travels to an enemy.  
-* Deals damage on hit.  
-* Can **jump to other nearby enemies** within a search range.  
-* Keeps track of already hit targets to avoid repeats.  
-* Configurable:  
-  * timeToReachEnd → time it takes for the line to reach its target.  
-  * enemyLayerMask → layers considered as valid targets.  
-  * lineJumps → number of times the line can jump to other enemies.  
-  * rangeToFindOtherTarget → max distance to search for next enemy.  
-  * startOffset / endOffset → offsets for line positioning.  
-* Automatically destroys itself when no jumps remain or no targets are found. 
+### 3. Decoupled Support Systems
+- **`HealthBase` (`.asmdef`)**: Standalone `Health` component with `SliderBar` / `SliderLifeBar` UI bindings.
+- **`Spawner` (`.asmdef`)**: Wave-based enemy spawner (`SpawnerManager`, `Wave`, `SpawnObject`).
+- **Self-Contained Built-in VFX**: Zero third-party Asset Store dependencies—uses lightweight built-in URP ParticleSystem prefabs for fire, ground flames, and explosions.
 
 ---
 
-## ⚡ Extending the System
+## Quick Start
 
-This framework is designed to be modular. To add new functionality:
-
-* Add new targeting rules in **TurretSensor**.
-* Inherit from **TurretAttack** to implement new attack types (e.g., lasers, poison, chain lightning).
-* Add utility components for visuals, rotations, or custom targeting logic.
+1. Open the project in **Unity 6** (URP).
+2. Open [`Assets/Scenes/Game.unity`](Assets/Scenes/Game.unity).
+3. Press **Play** to watch the wave spawner and all turret archetypes (Shooter, Explosive Cannon, Flame Cannon, Flamethrower, Laser, Chain Lightning) engage enemies automatically.
 
 ---
 
-## ✅ Summary
+## Project Structure
 
-This modular turret framework provides:
+```text
+Assets/
+├── Materials/          # Built-in URP materials & soft particle texture
+├── Prefabs/
+│   ├── Bullets/        # Standard, Explosive, Flame, Laser, ElectricLine
+│   ├── DamageArea/     # Instant, Explosion, and Tick Flame areas
+│   ├── Entity/         # Enemy prefab with Health + TurretTarget
+│   └── Turrets/        # 7 ready-to-use turret prefabs
+├── Scenes/
+│   └── Game.unity      # Playable showcase scene
+└── Scripts/
+    ├── Enemy/          # Enemy movement & integration
+    ├── HealthBase/     # Decoupled Health & UI bars (HealthBase.asmdef)
+    ├── Spawner/        # Wave spawner system (Spawner.asmdef)
+    └── Turrets/        # Sensors, Attacks, Bullets, DamageColliders (Turret.asmdef)
+```
 
-* A flexible **sensor system** with multiple targeting priorities.
-* A base **attack system** with support for projectiles and area damage.
-* Utility components for rotation, visual effects, and hit detection.
+---
 
-With this system, developers can rapidly create unique turret behaviors while keeping the codebase clean, maintainable, and easy to extend.
-
+## License
+Released under the [MIT License](LICENSE).
